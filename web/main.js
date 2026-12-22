@@ -4592,6 +4592,19 @@ function applySound(on) {
 
 /* ---------------- 启动 ---------------- */
 
+const tauriAppForVersion = window.__TAURI__?.app;
+if (tauriAppForVersion?.getVersion) {
+  Promise.resolve(tauriAppForVersion.getVersion())
+    .then((v) => {
+      if (v) {
+        document.title = `中国象棋v${v}`;
+        const aboutVer = document.getElementById('aboutVersion');
+        if (aboutVer) aboutVer.textContent = `版本 ${v}`;
+      }
+    })
+    .catch(() => {});
+}
+
 initAppearance();
 initDisplay();
 initAssist();

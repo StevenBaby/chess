@@ -1,8 +1,8 @@
 [package]
+# 版本号见根目录 package.json（构建时由 utils/tauri.mjs 通过 tauri --config 传入）
 name = "chess"
-version = "4.0.0"
+version = "0.0.0"
 description = "Chinese Chess (Xiangqi)"
-authors = ["Steven"]
 edition = "2021"
 
 [lib]

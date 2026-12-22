@@ -1,4 +1,4 @@
-# 中国象棋 v4.0.0
+# 中国象棋
 
 ![界面截图](assets/screenshots/screenshots1.png)
 
@@ -31,9 +31,11 @@ npm run dev      # 开发运行
 npm run build    # 打包
 ```
 
+版本号只有一个来源：修改根目录 `package.json` 的 `version`。`npm run dev` / `npm run build` 会通过 `utils/tauri.mjs` 读取该版本号，并以 Tauri CLI `--config` 的方式传入（不需要也不修改仓库里的其它文件）；发布产物自动命名为 `chess-v{version}.exe`，窗口标题与「关于」中的版本在运行时读取应用版本。
+
 构建产物在 `build/`（`.cargo/config.toml` 把 Cargo target 目录也指到这里）：
 - `build/debug/chess.exe` — 开发构建
-- `build/release/chess.exe` — 发布构建
+- `build/release/chess-v*.exe` — 发布构建（文件名自动带版本号）
 - `build/release/bundle/` — 安装包（NSIS / MSI）
 
 测试：
@@ -52,13 +54,14 @@ cargo test --lib
 - `engines/` — 内置的三个引擎（`binghe/`、`cyclone/`、`eleeye/`），由 `include_bytes!` 编入 exe；`engines/pikafish/` 不入库
 - `assets/` — `icon.svg` / `icon.png`（图标母版及渲染图）、`icons/`（Tauri 全套平台图标）、`screenshot.png`（界面截图）
 - `utils/refresh-icon.mjs` — 图标重新生成脚本
+- `utils/tauri.mjs` — 读取 `package.json` 版本号并调用 Tauri CLI（`npm run dev/build` 的实际入口）
 
 ## 设置与数据存储
 
-- 用户设置保存在 WebView2 localStorage（`%LOCALAPPDATA%\com.steven.chess\EBWebView\Default\Local Storage\leveldb`）
+- 用户设置保存在 WebView2 localStorage（`%LOCALAPPDATA%\com.xiangqi.desktop\EBWebView\Default\Local Storage\leveldb`）
   - 键：`chess.theme`、`chess.board`、`chess.pieces`、`chess.line`、`chess.fonts`、`chess.assistTheme`、`chess.assistMoves`、`chess.assistCaptures`、`chess.showSidebar`、`chess.showLeftSidebar`、`chess.showMainMenu`、`chess.sidebarWidth`、`chess.leftSidebarWidth`、`chess.sound`、`chess.debug`、`chess.engine`、`chess.customEngines`、`chess.analysisEngines`、`chess.analysisMode`、`chess.analysisMovetime`、`chess.analysisDepth`、`chess.probeDepth`、`chess.probeInterval`、`chess.analysisChartHeightV2` 等
   - 设置 → 高级 → 重置设置 可清空全部设置
-- 内置引擎首次启动解压到 `%LOCALAPPDATA%\com.steven.chess\engines\`
+- 内置引擎首次启动解压到 `%LOCALAPPDATA%\com.xiangqi.desktop\engines\`
 
 ## 图标
 

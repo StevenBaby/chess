@@ -30,6 +30,9 @@ pub fn run() {
             app.set_menu(menu)?;
             app.manage(engine::EngineState::new());
             app.manage(checks);
+            if let Some(win) = app.get_webview_window("main") {
+                let _ = win.set_title(&format!("中国象棋v{}", app.package_info().version));
+            }
             Ok(())
         })
         .on_menu_event(|app, event| {

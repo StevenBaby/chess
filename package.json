@@ -1,13 +1,13 @@
 {
   "name": "chess",
   "private": true,
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "Chinese Chess (Xiangqi) desktop app",
   "license": "MIT",
   "scripts": {
     "tauri": "tauri",
-    "dev": "tauri dev",
-    "build": "tauri build",
+    "dev": "node utils/tauri.mjs dev",
+    "build": "node utils/tauri.mjs build",
     "icon": "node utils/refresh-icon.mjs"
   },
   "devDependencies": {

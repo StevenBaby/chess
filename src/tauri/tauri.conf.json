@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Chess",
-  "version": "4.0.0",
-  "identifier": "com.steven.chess",
+  "version": "0.0.0",
+  "identifier": "com.xiangqi.desktop",
   "build": {
     "frontendDist": "../../web"
   },
@@ -11,7 +11,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "中国象棋v4.0.0",
+        "title": "中国象棋",
         "width": 610,
         "height": 690,
         "minWidth": 560,
