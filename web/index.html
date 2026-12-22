@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>中国象棋v4.0.0</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <main class="layout">
+        <aside class="left-sidebar" id="leftSidebar">
+          <div class="sidebar-resizer left-resizer" id="leftSidebarResizer" title="拖动调整左侧栏宽度"></div>
+          <div class="left-tabs" role="tablist">
+            <button type="button" class="left-tab" data-left-tab="engine" role="tab">引擎设置</button>
+            <button type="button" class="left-tab active" data-left-tab="engine-output" role="tab">引擎输出</button>
+            <button type="button" class="left-tab" data-left-tab="analysis" role="tab">引擎分析</button>
+          </div>
+          <div class="left-tab-panel" data-left-panel="engine" hidden>
+            <div class="card engine-settings-card">
+              <div class="settings-row" style="margin-top: 0">
+                <div class="settings-inline" style="justify-content: space-between; margin-bottom: 4px">
+                  <span class="engine-slot-label">红方引擎</span>
+                  <label class="settings-check" style="margin-top: 0; margin-bottom: 0">
+                    <input id="engineRedEnabled" type="checkbox" />
+                    <span>启用</span>
+                  </label>
+                </div>
+                <div class="engine-picker" id="engineRedPicker"></div>
+                <div class="settings-inline" style="margin-top: 6px">
+                  <select id="engineRedMode" title="思考模式" style="flex: 1; min-width: 0">
+                    <option value="time">按时间</option>
+                    <option value="depth">按深度</option>
+                  </select>
+                  <select id="engineRedTime" title="思考时间" style="flex: 1; min-width: 0">
+                    <option value="300">0.3 秒</option>
+                    <option value="800">0.8 秒</option>
+                    <option value="1500">1.5 秒</option>
+                    <option value="3000">3 秒</option>
+                    <option value="5000">5 秒</option>
+                  </select>
+                  <select id="engineRedDepth" title="搜索深度" style="flex: 1; min-width: 0" hidden>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10" selected>10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                  </select>
+                </div>
+              </div>
+              <div class="settings-row">
+                <div class="settings-inline" style="justify-content: space-between; margin-bottom: 4px">
+                  <span class="engine-slot-label">黑方引擎</span>
+                  <label class="settings-check" style="margin-top: 0; margin-bottom: 0">
+                    <input id="engineBlackEnabled" type="checkbox" />
+                    <span>启用</span>
+                  </label>
+                </div>
+                <div class="engine-picker" id="engineBlackPicker"></div>
+                <div class="settings-inline" style="margin-top: 6px">
+                  <select id="engineBlackMode" title="思考模式" style="flex: 1; min-width: 0">
+                    <option value="time">按时间</option>
+                    <option value="depth">按深度</option>
+                  </select>
+                  <select id="engineBlackTime" title="思考时间" style="flex: 1; min-width: 0">
+                    <option value="300">0.3 秒</option>
+                    <option value="800">0.8 秒</option>
+                    <option value="1500">1.5 秒</option>
+                    <option value="3000">3 秒</option>
+                    <option value="5000">5 秒</option>
+                  </select>
+                  <select id="engineBlackDepth" title="搜索深度" style="flex: 1; min-width: 0" hidden>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10" selected>10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                  </select>
+                </div>
+              </div>
+              <div class="settings-row">
+                <div class="settings-inline" style="margin-bottom: 4px">
+                  <span class="engine-slot-label">提示引擎</span>
+                </div>
+                <div class="engine-picker" id="engineHintPicker"></div>
+                <div class="settings-inline" style="margin-top: 6px">
+                  <select id="engineHintMode" title="思考模式" style="flex: 1; min-width: 0">
+                    <option value="time">按时间</option>
+                    <option value="depth">按深度</option>
+                  </select>
+                  <select id="engineHintTime" title="思考时间" style="flex: 1; min-width: 0">
+                    <option value="300">0.3 秒</option>
+                    <option value="800">0.8 秒</option>
+                    <option value="1500">1.5 秒</option>
+                    <option value="3000">3 秒</option>
+                    <option value="5000">5 秒</option>
+                  </select>
+                  <select id="engineHintDepth" title="搜索深度" style="flex: 1; min-width: 0" hidden>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10" selected>10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                  </select>
+                </div>
+              </div>
+              <div class="settings-row">
+                <div class="settings-inline" style="justify-content: space-between; margin-bottom: 4px">
+                  <span class="engine-slot-label">分析引擎（可多选）</span>
+                </div>
+                <div class="engine-picker" id="engineAnalysisPicker"></div>
+              </div>
+              <div class="settings-inline" style="margin-top: 14px; gap: 8px; flex-wrap: wrap">
+                <button id="engineTestBtn" type="button" class="primary">重新连接</button>
+              </div>
+              <p id="engineStatus" class="muted" style="margin-top: 10px; line-height: 1.7"></p>
+            </div>
+          </div>
+          <div class="left-tab-panel" data-left-panel="engine-output">
+            <div class="engine-output-tabs" role="tablist">
+              <button type="button" class="engine-output-tab active" data-engine-slot="red" role="tab">红方</button>
+              <button type="button" class="engine-output-tab" data-engine-slot="black" role="tab">黑方</button>
+              <button type="button" class="engine-output-tab" data-engine-slot="hint" role="tab">提示</button>
+            </div>
+            <div class="card engine-card">
+              <div class="card-head end">
+                <button id="btnClearEngineOutput" class="ghost" title="清空当前输出">清空</button>
+              </div>
+              <pre class="engine-output" id="engineOutput">暂无输出</pre>
+            </div>
+          </div>
+          <div class="left-tab-panel" data-left-panel="analysis" hidden>
+            <div class="card analysis-card">
+              <div class="card-head analysis-head">
+                <div class="analysis-row">
+                  <select id="analysisModeSelect" title="分析模式">
+                    <option value="time">按时间</option>
+                    <option value="depth">按深度</option>
+                  </select>
+                  <select id="analysisTimeSelect" title="每步分析时间">
+                    <option value="300">0.3 秒</option>
+                    <option value="500">0.5 秒</option>
+                    <option value="1000">1 秒</option>
+                    <option value="2000">2 秒</option>
+                    <option value="3000">3 秒</option>
+                    <option value="5000">5 秒</option>
+                  </select>
+                  <select id="analysisDepthSelect" title="每步分析深度" hidden></select>
+                  <button id="btnAnalyze" type="button" class="primary" aria-pressed="false">启用分析</button>
+                </div>
+              </div>
+              <div class="analysis-legend" id="analysisLegend"></div>
+              <div class="analysis-chart-wrap">
+                <svg id="analysisChart" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"></svg>
+              </div>
+              <div class="h-resizer" id="analysisResizer" title="拖动调整图表高度（双击恢复默认）"></div>
+              <p id="analysisStatus" class="muted analysis-status">点击「启用分析」实时计算当前着法线的引擎评分曲线</p>
+              <div class="analysis-row probe-controls">
+                <span class="probe-field">
+                  <label for="probeDepthSelect" class="analysis-label">探测步数</label>
+                  <select id="probeDepthSelect" title="向前探测步数"></select>
+                </span>
+                <span class="probe-field">
+                  <label for="probeIntervalSelect" class="analysis-label">间隔</label>
+                  <select id="probeIntervalSelect" title="每步动画间隔">
+                    <option value="500">0.5 秒</option>
+                    <option value="800">0.8 秒</option>
+                    <option value="1000">1 秒</option>
+                    <option value="1500">1.5 秒</option>
+                    <option value="2000">2 秒</option>
+                    <option value="3000">3 秒</option>
+                  </select>
+                </span>
+              </div>
+              <div class="probe-board-wrap">
+                <svg id="probeBoard" class="probe-svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
+              </div>
+              <p id="probeStatus" class="muted analysis-status">向前探测：启用分析后自动演示引擎向前推演</p>
+            </div>
+          </div>
+        </aside>
+
+        <section class="board-panel">
+          <div class="board-wrap">
+            <svg id="board" class="board-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <div class="sidebar-resizer" id="sidebarResizer" title="拖动调整侧边栏宽度"></div>
+          <div class="card turn-card">
+            <div class="side-row">
+              <div class="side-chip red active" id="redChip"><span class="chip-dot"></span>红方</div>
+              <div class="side-chip black" id="blackChip"><span class="chip-dot"></span>黑方</div>
+            </div>
+            <div class="fen-line">
+              <code id="fenText" title="当前局面 FEN"></code>
+              <button id="btnCopy" class="ghost" title="复制当前局面 FEN">复制 FEN</button>
+            </div>
+          </div>
+
+          <div class="card moves-card">
+            <div class="card-head">
+              <h2>着法</h2>
+              <span id="moveCount" class="muted">0 步</span>
+            </div>
+            <div class="moves-scroll">
+              <div id="moveList" class="move-list">
+                <p class="muted empty">还没有走子</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="btnNew" class="primary">重置</button>
+            <button id="btnUndo">悔棋</button>
+            <button id="btnFlip">翻转棋盘</button>
+            <button id="btnHint" title="提示（Ctrl+H）">提示</button>
+          </div>
+        </aside>
+      </main>
+
+      <div id="toast" class="toast"></div>
+
+      <div id="contextMenu" class="context-menu" hidden>
+        <button type="button" data-action="copy_move" hidden>复制</button>
+        <button type="button" data-action="new_game"><span>重置</span><span class="menu-kbd">Ctrl+N</span></button>
+        <button type="button" data-action="hint"><span>提示</span><span class="menu-kbd">Ctrl+H</span></button>
+        <div class="menu-sep"></div>
+        <button type="button" data-action="undo"><span>悔棋</span><span class="menu-kbd">Ctrl+Z</span></button>
+        <button type="button" data-action="redo"><span>重走</span><span class="menu-kbd">Ctrl+Shift+Z</span></button>
+        <button type="button" data-action="paste"><span>粘贴</span><span class="menu-kbd">Ctrl+V</span></button>
+        <button type="button" data-action="load_fen"><span>载入…</span><span class="menu-kbd">Ctrl+O</span></button>
+        <button type="button" data-action="save_fen"><span>保存…</span><span class="menu-kbd">Ctrl+S</span></button>
+        <div class="menu-sep"></div>
+        <button type="button" data-action="settings"><span>设置…</span><span class="menu-kbd">Ctrl+,</span></button>
+        <button type="button" data-action="inspect" hidden>Inspect</button>
+      </div>
+
+      <div id="debugPanel" class="debug-panel" hidden></div>
+
+      <div id="resetOverlay" class="modal-overlay" hidden>
+        <div class="modal reset-modal">
+          <h2>重置设置</h2>
+          <p class="muted" style="margin-top: 10px; line-height: 1.8">
+            确定要移除所有设置吗？这会清除主题、棋盘 / 棋子样式、字体、引擎配置、侧边栏布局、音效和分析设置等，且无法撤销。重置后应用会重新加载。
+          </p>
+          <div class="modal-actions reset-actions">
+            <button id="resetCancelBtn" type="button" class="ghost">取消</button>
+            <button id="resetConfirmBtn" type="button" class="danger">确定重置</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="aboutOverlay" class="modal-overlay" hidden>
+        <div class="modal">
+          <img class="modal-icon" src="icon.png" alt="中国象棋" draggable="false" />
+          <h2>中国象棋</h2>
+          <p class="modal-version" id="aboutVersion">版本 4.0.0</p>
+          <button id="aboutClose" class="primary">确定</button>
+        </div>
+      </div>
+
+      <div id="settingsOverlay" class="modal-overlay" hidden>
+        <div class="modal settings">
+          <h2>设置</h2>
+          <div class="settings-tabs" role="tablist">
+            <button type="button" class="settings-tab active" data-tab="appearance" role="tab">界面</button>
+            <button type="button" class="settings-tab" data-tab="engine" role="tab">引擎</button>
+            <button type="button" class="settings-tab" data-tab="advanced" role="tab">高级</button>
+          </div>
+          <div class="settings-tab-panel" data-panel="appearance">
+            <div class="settings-grid">
+              <div class="settings-col">
+                <div class="settings-row">
+                  <label for="themeSelect">主题</label>
+                  <select id="themeSelect"></select>
+                </div>
+                <div class="settings-row">
+                  <label for="boardStyleSelect">棋盘样式</label>
+                  <select id="boardStyleSelect"></select>
+                </div>
+                <div class="settings-row">
+                  <label for="pieceStyleSelect">棋子样式</label>
+                  <select id="pieceStyleSelect"></select>
+                </div>
+                <div class="settings-row">
+                  <label for="assistThemeSelect">辅助标记主题</label>
+                  <select id="assistThemeSelect"></select>
+                </div>
+                <div class="settings-row">
+                  <label for="lineColorInput">棋盘线条颜色</label>
+                  <div class="settings-inline">
+                    <input id="lineColorInput" type="color" value="#212121" />
+                    <button id="lineColorReset" type="button" class="ghost">恢复默认</button>
+                  </div>
+                </div>
+                <label class="settings-check">
+                  <input id="showMovesToggle" type="checkbox" checked />
+                  <span>显示可走位置</span>
+                </label>
+                <label class="settings-check">
+                  <input id="showCapturesToggle" type="checkbox" checked />
+                  <span>显示可吃棋子</span>
+                </label>
+                <label class="settings-check">
+                  <input id="mainMenuToggle" type="checkbox" checked />
+                  <span>主菜单</span>
+                </label>
+                <label class="settings-check">
+                  <input id="sidebarToggle" type="checkbox" />
+                  <span>右侧侧边栏</span>
+                </label>
+                <label class="settings-check">
+                  <input id="leftSidebarToggle" type="checkbox" />
+                  <span>左侧侧边栏</span>
+                </label>
+
+              </div>
+
+              <div class="settings-col">
+                <div class="settings-row">
+                  <label>棋子字体</label>
+                  <div class="font-picker" id="fontPicker-piece"></div>
+                </div>
+                <div class="settings-row" id="customFontRow" hidden>
+                  <label for="customFontInput">自定义字体名称（棋子）</label>
+                  <input id="customFontInput" type="text" placeholder="例如：FangSong, serif" />
+                </div>
+                <div class="settings-row">
+                  <label for="pieceSizeRange">棋子字号 <output id="pieceSizeValue">34</output></label>
+                  <input id="pieceSizeRange" type="range" min="20" max="48" step="1" value="34" />
+                </div>
+                <div class="font-preview" id="pieceFontPreview">帥 傌 俥 炮 兵</div>
+
+                <div class="settings-row">
+                  <label>棋盘字体（楚河汉界）</label>
+                  <div class="font-picker" id="fontPicker-board"></div>
+                </div>
+                <div class="settings-row" id="customBoardFontRow" hidden>
+                  <label for="customBoardFontInput">自定义字体名称（棋盘）</label>
+                  <input id="customBoardFontInput" type="text" placeholder="例如：KaiTi, serif" />
+                </div>
+                <div class="settings-row">
+                  <label for="boardSizeRange">棋盘字号 <output id="boardSizeValue">40</output></label>
+                  <input id="boardSizeRange" type="range" min="20" max="44" step="1" value="40" />
+                </div>
+                <div class="font-preview" id="boardFontPreview">楚 河 漢 界</div>
+
+                <div class="settings-row">
+                  <label>界面字体</label>
+                  <div class="font-picker" id="fontPicker-ui"></div>
+                </div>
+                <div class="settings-row" id="customUiFontRow" hidden>
+                  <label for="customUiFontInput">自定义字体名称（界面）</label>
+                  <input id="customUiFontInput" type="text" placeholder="例如：Microsoft YaHei, sans-serif" />
+                </div>
+                <div class="font-preview" id="uiFontPreview">中国象棋 · 重置 · 悔棋 · 设置</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-tab-panel" data-panel="engine" hidden>
+            <div class="settings-grid">
+              <div class="settings-col">
+                  <div class="settings-row" style="margin-top: 0">
+                    <div class="settings-inline" style="justify-content: space-between; margin-bottom: 4px">
+                      <span class="engine-slot-label">红方引擎</span>
+                      <label class="settings-check" style="margin-top: 0; margin-bottom: 0">
+                        <input id="dlgEngineRedEnabled" type="checkbox" />
+                        <span>启用</span>
+                      </label>
+                    </div>
+                    <div class="engine-picker" id="dlgEngineRedPicker"></div>
+                    <div class="settings-inline" style="margin-top: 6px">
+                      <select id="dlgEngineRedMode" title="思考模式" style="flex: 1; min-width: 0">
+                        <option value="time">按时间</option>
+                        <option value="depth">按深度</option>
+                      </select>
+                      <select id="dlgEngineRedTime" title="思考时间" style="flex: 1; min-width: 0">
+                        <option value="300">0.3 秒</option>
+                        <option value="800">0.8 秒</option>
+                        <option value="1500">1.5 秒</option>
+                        <option value="3000">3 秒</option>
+                        <option value="5000">5 秒</option>
+                      </select>
+                      <select id="dlgEngineRedDepth" title="搜索深度" style="flex: 1; min-width: 0" hidden>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10" selected>10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                        <option value="13">13</option>
+                        <option value="14">14</option>
+                        <option value="15">15</option>
+                        <option value="16">16</option>
+                        <option value="17">17</option>
+                        <option value="18">18</option>
+                        <option value="19">19</option>
+                        <option value="20">20</option>
+                        <option value="21">21</option>
+                        <option value="22">22</option>
+                        <option value="23">23</option>
+                        <option value="24">24</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="settings-row">
+                    <div class="settings-inline" style="justify-content: space-between; margin-bottom: 4px">
+                      <span class="engine-slot-label">黑方引擎</span>
+                      <label class="settings-check" style="margin-top: 0; margin-bottom: 0">
+                        <input id="dlgEngineBlackEnabled" type="checkbox" />
+                        <span>启用</span>
+                      </label>
+                    </div>
+                    <div class="engine-picker" id="dlgEngineBlackPicker"></div>
+                    <div class="settings-inline" style="margin-top: 6px">
+                      <select id="dlgEngineBlackMode" title="思考模式" style="flex: 1; min-width: 0">
+                        <option value="time">按时间</option>
+                        <option value="depth">按深度</option>
+                      </select>
+                      <select id="dlgEngineBlackTime" title="思考时间" style="flex: 1; min-width: 0">
+                        <option value="300">0.3 秒</option>
+                        <option value="800">0.8 秒</option>
+                        <option value="1500">1.5 秒</option>
+                        <option value="3000">3 秒</option>
+                        <option value="5000">5 秒</option>
+                      </select>
+                      <select id="dlgEngineBlackDepth" title="搜索深度" style="flex: 1; min-width: 0" hidden>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10" selected>10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                        <option value="13">13</option>
+                        <option value="14">14</option>
+                        <option value="15">15</option>
+                        <option value="16">16</option>
+                        <option value="17">17</option>
+                        <option value="18">18</option>
+                        <option value="19">19</option>
+                        <option value="20">20</option>
+                        <option value="21">21</option>
+                        <option value="22">22</option>
+                        <option value="23">23</option>
+                        <option value="24">24</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="settings-row">
+                    <div class="settings-inline" style="margin-bottom: 4px">
+                      <span class="engine-slot-label">提示引擎</span>
+                    </div>
+                    <div class="engine-picker" id="dlgEngineHintPicker"></div>
+                    <div class="settings-inline" style="margin-top: 6px">
+                      <select id="dlgEngineHintMode" title="思考模式" style="flex: 1; min-width: 0">
+                        <option value="time">按时间</option>
+                        <option value="depth">按深度</option>
+                      </select>
+                      <select id="dlgEngineHintTime" title="思考时间" style="flex: 1; min-width: 0">
+                        <option value="300">0.3 秒</option>
+                        <option value="800">0.8 秒</option>
+                        <option value="1500">1.5 秒</option>
+                        <option value="3000">3 秒</option>
+                        <option value="5000">5 秒</option>
+                      </select>
+                      <select id="dlgEngineHintDepth" title="搜索深度" style="flex: 1; min-width: 0" hidden>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10" selected>10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                        <option value="13">13</option>
+                        <option value="14">14</option>
+                        <option value="15">15</option>
+                        <option value="16">16</option>
+                        <option value="17">17</option>
+                        <option value="18">18</option>
+                        <option value="19">19</option>
+                        <option value="20">20</option>
+                        <option value="21">21</option>
+                        <option value="22">22</option>
+                        <option value="23">23</option>
+                        <option value="24">24</option>
+                      </select>
+                    </div>
+                  </div>
+                <div class="settings-row">
+                  <div class="settings-inline" style="justify-content: space-between; margin-bottom: 4px">
+                    <span class="engine-slot-label">分析引擎（可多选）</span>
+                  </div>
+                  <div class="engine-picker" id="dlgEngineAnalysisPicker"></div>
+                </div>
+              </div>
+              <div class="settings-col">
+                <div class="settings-inline" style="margin-top: 0; gap: 8px; flex-wrap: wrap">
+                  <button id="dlgEngineTestBtn" type="button" class="primary">重新连接</button>
+                </div>
+                <p id="dlgEngineStatus" class="muted" style="margin-top: 12px; line-height: 1.7"></p>
+                <p class="muted" style="margin-top: 8px; line-height: 1.7">
+                  已内置兵河五四、象棋旋风、象棋巫师三个引擎；也可以点引擎列表里的“浏览引擎…”加载皮卡鱼等自己的引擎。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-tab-panel" data-panel="advanced" hidden>
+            <label class="settings-check" style="margin-top: 4px">
+              <input id="debugToggle" type="checkbox" />
+              <span>调试选项</span>
+            </label>
+            <p class="muted" style="margin-top: 8px; line-height: 1.7">
+              打开后左下角显示调试信息（主题 / 棋盘 / 棋子 / 字体 / FEN 等）。
+            </p>
+            <div class="settings-row" style="margin-top: 22px">
+              <label>重置设置</label>
+              <button id="resetAllBtn" type="button" class="danger">重置设置…</button>
+            </div>
+            <p class="muted" style="margin-top: 8px; line-height: 1.7">
+              清除所有已保存的设置（主题、棋盘 / 棋子样式、字体、线条颜色、引擎配置、侧边栏布局、音效、分析设置等），恢复到初始状态。
+            </p>
+          </div>
+
+          <div class="modal-actions">
+            <button id="settingsClose" class="primary">完成</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>

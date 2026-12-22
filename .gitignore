@@ -3,3 +3,13 @@ dist/
 __pycache__
 
 *.spec
+
+# Node
+node_modules/
+
+# Rust / Tauri
+src/tauri/target/
+src/tauri/gen/schemas/
+
+# Bundled engines (binghe/cyclone/eleeye) are committed; pikafish stays local
+engines/pikafish/

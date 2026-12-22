@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <!-- 米白底 -->
+    <rect width="1024" height="1024" rx="230" fill="#f7f2e7"/>
+    <!-- 棋盘十字线 -->
+      <line x1="0" y1="512" x2="1024" y2="512" stroke="#1f2328" stroke-width="16"/>
+      <line x1="512" y1="0" x2="512" y2="1024" stroke="#1f2328" stroke-width="16"/>
+      <!-- 影子 + 墨色棋子 -->
+        <circle cx="512" cy="528" r="360" fill="#0a0805" opacity="0.24" filter="url(#shadow)"/>
+        <circle cx="512" cy="512" r="360" fill="#1f2328"/>
+        <circle cx="512" cy="512" r="360" fill="none" stroke="#f7f2e7" stroke-width="12"/>
+        <!-- 象 -->
+          <text x="513" y="691" text-anchor="middle" font-family="KingHwaOldSongLT, KingHwaOldSong-LT" font-weight="700" font-size="510" fill="#f7f2e7">象
+          </text>
+        </svg>
